@@ -1,0 +1,117 @@
+<main class="app-shell">
+  <aside class="rail">
+    <button class="brand-mark" aria-label="FlowForge home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+    </button>
+    <nav class="rail-nav" aria-label="Primary navigation">
+      <button [class.active]="activeView() === 'canvas'" (click)="setView('canvas')" title="Studio"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7M17.5 14v7"/></svg></button>
+      <button [class.active]="activeView() === 'runs'" (click)="setView('runs')" title="Runs"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.68"/><path d="M4 4v4.68h4.68M12 8v4l3 2"/></svg></button>
+      <button [class.active]="activeView() === 'compare'" (click)="setView('compare')" title="Compare"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/><path d="M7 9h1M16 9h1M7 13h1M16 13h1"/></svg></button>
+      <button [class.active]="activeView() === 'library'" (click)="setView('library')" title="Node library"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+    </nav>
+    <button class="avatar" title="User profile">ML</button>
+  </aside>
+
+  <section class="workspace">
+    <header class="topbar">
+      <div class="workflow-heading">
+        <button class="back-button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m14 18-6-6 6-6"/></svg></button>
+        <div>
+          <div class="title-row"><h1>{{ workflow.name }}</h1><span class="version-pill">v{{ workflow.version }}</span><span class="saved-state"><i></i> Saved</span></div>
+          <p>Workflow studio</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" title="Comments" aria-label="Comments"><svg viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-3a3 3 0 0 1-2-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"/></svg></button>
+        <button class="icon-button" title="Share" aria-label="Share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
+        <button class="run-button" (click)="runWorkflow()" [disabled]="isRunning()"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5Z"/></svg>{{ isRunning() ? 'Running…' : 'Run workflow' }}</button>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <aside class="node-panel">
+        <div class="panel-heading"><h2>Node library</h2><button aria-label="Collapse library"><svg viewBox="0 0 24 24"><path d="m14 18-6-6 6-6"/></svg></button></div>
+        <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Search nodes" /></label>
+        <div class="node-categories">
+          <button class="category open"><span class="category-dot input"></span><strong>Input</strong><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+          <div class="library-items">
+            <button><span class="mini-icon mint">M</span><span><strong>Manual input</strong><small>Start with a value</small></span></button>
+            <button><span class="mini-icon sky">D</span><span><strong>Dataset</strong><small>Load local records</small></span></button>
+          </div>
+          <button class="category open"><span class="category-dot process"></span><strong>Processing</strong><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+          <div class="library-items">
+            <button><span class="mini-icon coral">T</span><span><strong>Transform</strong><small>Map data shapes</small></span></button>
+            <button><span class="mini-icon amber">F</span><span><strong>Filter</strong><small>Keep matching items</small></span></button>
+            <button><span class="mini-icon violet">C</span><span><strong>Combine</strong><small>Join collections</small></span></button>
+          </div>
+          <button class="category"><span class="category-dot logic"></span><strong>Logic</strong><svg viewBox="0 0 24 24"><path d="m9 7 5 5-5 5"/></svg></button>
+          <button class="category"><span class="category-dot flow"></span><strong>Flow control</strong><svg viewBox="0 0 24 24"><path d="m9 7 5 5-5 5"/></svg></button>
+        </div>
+      </aside>
+
+      <main class="canvas-wrap">
+        <div class="canvas-toolbar">
+          <button title="Select"><svg viewBox="0 0 24 24"><path d="M5 3l13 9-7 2-3 7Z"/></svg></button>
+          <button title="Pan"><svg viewBox="0 0 24 24"><path d="M8 11V7a2 2 0 0 1 4 0v3-5a2 2 0 0 1 4 0v5-2a2 2 0 0 1 4 0v6c0 4-3 7-7 7h-1c-3 0-5-2-7-5l-2-3a2 2 0 0 1 3-2l2 2Z"/></svg></button>
+          <span></span><button title="Undo"><svg viewBox="0 0 24 24"><path d="M9 7 5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 5 5v1"/></svg></button>
+          <button title="Redo" class="muted"><svg viewBox="0 0 24 24"><path d="m15 7 4 4-4 4"/><path d="M19 11h-9a5 5 0 0 0-5 5v1"/></svg></button>
+        </div>
+        <div class="canvas-grid" [style.--zoom]="zoom() / 100">
+          @for (edge of workflow.edges; track edge.id) {
+            <svg class="edge" [style.left.px]="nodePosition(edge.from).x + 146" [style.top.px]="nodePosition(edge.from).y + 50" [attr.width]="edgeWidth(edge.from, edge.to)" [attr.height]="edgeHeight(edge.from, edge.to)">
+              <path [attr.d]="edgePath(edge.from, edge.to)" [class.running]="isRunning() || runResult()?.nodes[edge.to]?.status === 'completed'" />
+              @if (edge.label) { <text [attr.x]="edgeWidth(edge.from, edge.to) / 2" y="18">{{ edge.label }}</text> }
+            </svg>
+          }
+          @for (node of workflow.nodes; track node.id) {
+            <button class="workflow-node" [class.selected]="selectedNodeId() === node.id" [class.completed]="nodeStatus(node.id) === 'completed'" [class.running]="nodeStatus(node.id) === 'running'" [style.left.px]="nodePosition(node.id).x" [style.top.px]="nodePosition(node.id).y" (click)="selectNode(node)">
+              <span class="port input-port"></span>
+              <span class="node-header">
+                <span class="node-symbol" [attr.data-type]="nodeIcon(node.type)">
+                  @switch (node.type) {
+                    @case ('manual-input') { <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 11h8M8 14h5"/></svg> }
+                    @case ('conditional') { <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 12h3l5-5M11 12l5 5"/></svg> }
+                    @case ('parallel') { <svg viewBox="0 0 24 24"><path d="M5 12h5m4 0h5M10 12V7m0 5v5"/><circle cx="4" cy="12" r="2"/><circle cx="16" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg> }
+                    @case ('merge') { <svg viewBox="0 0 24 24"><path d="M5 7h5l3 5 3-5h3M5 17h5l3-5"/></svg> }
+                    @case ('delay') { <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg> }
+                    @case ('result') { <svg viewBox="0 0 24 24"><path d="M5 6h14v12H5zM8 10h8M8 14h5"/></svg> }
+                    @default { <svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg> }
+                  }
+                </span>
+                <span class="node-title"><strong>{{ node.label }}</strong><small>{{ node.description }}</small></span>
+                <span class="node-status" [attr.data-status]="nodeStatus(node.id)"></span>
+              </span>
+              @if (nodeStatus(node.id) === 'running') { <span class="node-progress"></span> }
+              <span class="port output-port"></span>
+            </button>
+          }
+        </div>
+        <div class="zoom-controls"><button (click)="changeZoom(-10)" aria-label="Zoom out">−</button><span>{{ zoom() }}%</span><button (click)="changeZoom(10)" aria-label="Zoom in">+</button></div>
+      </main>
+
+      <aside class="inspector">
+        <div class="inspector-tabs"><button class="active">Configure</button><button>Run data</button></div>
+        <div class="selected-node-heading">
+          <span class="inspector-icon" [attr.data-type]="nodeIcon(selectedNode().type)">
+            @switch (selectedNode().type) {
+              @case ('conditional') { <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 12h3l5-5M11 12l5 5"/></svg> }
+              @default { <svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg> }
+            }
+          </span>
+          <div><h2>{{ selectedNode().label }}</h2><p>{{ selectedNode().description }}</p></div><button aria-label="Node menu">•••</button>
+        </div>
+        <section class="config-section"><label>Display name</label><input [value]="selectedNode().label" readonly /></section>
+        <section class="config-section">
+          <div class="section-label"><label>Condition</label><button>+</button></div>
+          <div class="rule-row"><button>order_total <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><button>is greater than <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><input value="500" readonly /></div>
+          <button class="add-rule">+ Add condition</button>
+        </section>
+        <section class="config-section ports-section"><h3>Ports</h3><div><span class="port-dot in"></span><strong>Input</strong><small>1 connection</small></div><div><span class="port-dot out"></span><strong>Valid</strong><small>2 connections</small></div><div><span class="port-dot invalid"></span><strong>Invalid</strong><small>0 connections</small></div></section>
+        <section class="config-section"><h3>Execution</h3><div class="toggle-row"><span>Retry on failure</span><button class="toggle active"><i></i></button></div><div class="attempt-row"><span>Max attempts</span><button>3 <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button></div></section>
+        @if (runResult()) {
+          <section class="run-summary"><div><span [class.failed]="runResult()?.status === 'failed'" [class.success]="runResult()?.status === 'completed'">{{ runResult()?.status === 'completed' ? 'Completed' : 'Failed' }}</span><small>{{ completedCount() }}/{{ workflow.nodes.length }} nodes</small></div><button (click)="resetRun()">Clear</button></section>
+        }
+      </aside>
+    </div>
+  </section>
+</main>
